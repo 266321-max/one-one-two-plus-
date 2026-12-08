@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>원원투플러스 | ONE ONE TWO PLUS</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(120deg,
+    rgba(255,255,255,.95),
+    rgba(255,255,255,.82));
+  color: #172033;
+}
+.flags {
+  display: flex;
+  height: 13px;
+}
+.korea { background: linear-gradient(to bottom, white 50%, #cd2e3a 50%); flex: 1; }
+.poland { background: linear-gradient(to bottom, white 50%, #dc143c 50%); flex: 1; }
+header {
+  text-align: center;
+  padding: 45px 15px 15px;
+}
+h1 { font-size: 38px; margin: 0; letter-spacing: -2px; }
+.subtitle { color: #667085; letter-spacing: 3px; font-size: 12px; }
+main {
+  max-width: 650px;
+  margin: 35px auto;
+  padding: 20px;
+}
+.panel {
+  background: white;
+  border-radius: 25px;
+  padding: 40px 20px;
+  text-align: center;
+  box-shadow: 0 12px 45px #17203315;
+}
+.equation {
+  font-size: clamp(55px, 12vw, 90px);
+  font-weight: 900;
+  margin: 20px 0;
+  color: #1b3765;
+}
+.answer { color: #16a36a; }
+select {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #d5dce8;
+  border-radius: 12px;
+  background: white;
+  font-size: 16px;
+  margin-top: 20px;
+}
+.message {
+  font-size: 20px;
+  font-weight: bold;
+  min-height: 35px;
+  margin-top: 15px;
+}
+button {
+  border: none;
+  background: #1b3765;
+  color: white;
+  padding: 14px 25px;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+button:hover { background: #294f89; }
+footer {
+  text-align: center;
+  color: #8992a2;
+  font-size: 12px;
+  padding: 25px;
+}
+</style>
+</head>
+<body>
+<div class="flags">
+  <div class="korea"></div>
+  <div class="poland"></div>
+</div>
+
+<header>
+  <h1>원원투플러스</h1>
+  <p class="subtitle">ONE ONE TWO PLUS</p>
+</header>
+
+<main>
+  <section class="panel">
+    <p id="question">세상에서 가장 중요한 수학 공식</p>
+    <div class="equation">
+      1 + 1 = <span class="answer">2</span>
+    </div>
+
+    <div class="message" id="message">
+      1 더하기 1은 2입니다.
+    </div>
+
+    <select id="language" onchange="changeLanguage()">
+      <option value="ko">한국어</option>
+      <option value="pl">Polski · 폴란드어</option>
+      <option value="de">Deutsch · 독일어</option>
+      <option value="fr">Français · 프랑스어</option>
+      <option value="it">Italiano · 이탈리아어</option>
+      <option value="gu">ગુજરાતી · 구자라트어</option>
+      <option value="hi">हिन्दी · 힌디어</option>
+      <option value="ja">日本語 · 일본어</option>
+      <option value="zh">中文 · 중국어</option>
+      <option value="yue">廣東話 · 광둥어</option>
+      <option value="sr">Српски · 세르비아어</option>
+      <option value="mk">Македонски · 북마케도니아어</option>
+      <option value="bs">Bosanski · 보스니아어</option>
+    </select>
+
+    <button onclick="showAnswer()">다시 확인하기</button>
+  </section>
+</main>
+
+<footer>
+  ONE ONE TWO PLUS © 2026<br>
+  1 + 1 = 2. Always.
+</footer>
+
+<script>
+const translations = {
+  ko: "1 더하기 1은 2입니다.",
+  pl: "Jeden plus jeden równa się dwa.",
+  de: "Eins plus eins ist zwei.",
+  fr: "Un plus un égale deux.",
+  it: "Uno più uno fa due.",
+  gu: "એક વત્તા એક બરાબર બે.",
+  hi: "एक जोड़ एक बराबर दो।",
+  ja: "1たす1は2です。",
+  zh: "一加一等于二。",
+  yue: "一加一等於二。",
+  sr: "Један плус један је два.",
+  mk: "Еден плус еден е два.",
+  bs: "Jedan plus jedan je dva."
+};
+
+function changeLanguage() {
+  const lang = document.getElementById("language").value;
+  document.getElementById("message").textContent =
+    translations[lang];
+}
+
+function showAnswer() {
+  const message = document.getElementById("message");
+  message.textContent = translations[
+    document.getElementById("language").value
+  ];
+}
+</script>
+</body>
+</html>
